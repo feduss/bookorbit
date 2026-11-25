@@ -83,7 +83,7 @@ end
 -- The refresh behind a dashboard that has just been shown. Without a
 -- connection what is shown stays; the Offline button asks for one.
 function CatalogDashboard:refreshDashboardOnOpen()
-    if self:isOffline() then return end
+    if not self:dashboardMode() or self:isOffline() then return end
     self:loadDashboardRoot(true, { invisible = true })
 end
 
